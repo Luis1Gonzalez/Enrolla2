@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, ChefHat, Flame, Leaf, Plus, ShoppingBag } from 'lucide-react'
-import { CATEGORIAS, PRODUCTOS } from '../lib/carta'
+import { ArrowLeft, Flame, Leaf, Plus, ShoppingBag } from 'lucide-react'
+import { CATEGORIAS, PRODUCTOS, imagenProducto } from '../lib/carta'
 import { estaAgotado, precioActual, ETIQUETA_ESTADO } from '../lib/store'
 import { eur, numeroPedido } from '../lib/formato'
 import { misPedidos, recordarPedido } from '../lib/misPedidos'
@@ -13,6 +13,7 @@ import Logo from './Logo'
 import ProductoHoja from './ProductoHoja'
 import CarritoHoja from './CarritoHoja'
 import Hoja from './Hoja'
+import PieCarta from './PieCarta'
 
 const ACTIVOS = ['pendiente_pago', 'pagado', 'preparando', 'listo']
 
@@ -55,7 +56,7 @@ export default function Carta() {
   }
 
   return (
-    <div className="min-h-dvh pb-28">
+    <div className={enCaja ? 'min-h-dvh pb-28' : 'min-h-dvh'}>
       {!enCaja && (
         <div className="bg-naranja px-4 py-2 text-center text-xs font-medium text-crema">
           Demo: los pedidos se guardan en tu navegador. Abre{' '}
@@ -75,11 +76,6 @@ export default function Carta() {
               </Link>
             ) : (
               <span className="text-sm text-crema/60">Foodtruck de shawarmas</span>
-            )}
-            {!enCaja && (
-              <Link to="/personal" className="flex items-center gap-1 text-sm text-crema/60 hover:text-crema">
-                <ChefHat size={16} /> Personal
-              </Link>
             )}
           </div>
           <Logo className="mt-4 block text-5xl sm:text-6xl" />
@@ -132,6 +128,7 @@ export default function Carta() {
             <div className="grid gap-3 sm:grid-cols-2">
               {PRODUCTOS.filter((p) => p.categoria === c.id).map((p) => {
                 const agotado = estaAgotado(estado, p.id)
+                const imagen = imagenProducto(p)
                 return (
                   <button
                     key={p.id}
@@ -139,6 +136,16 @@ export default function Carta() {
                     onClick={() => setProducto(p)}
                     className="group flex items-start gap-3 rounded-2xl bg-white/70 p-4 text-left shadow-sm ring-1 ring-crema-osc transition hover:ring-naranja disabled:opacity-50"
                   >
+                    {imagen && (
+                      <img
+                        src={imagen}
+                        alt=""
+                        loading="lazy"
+                        width="120"
+                        height="80"
+                        className="aspect-3/2 w-30 shrink-0 rounded-xl bg-white object-contain"
+                      />
+                    )}
                     <div className="flex-1">
                       <p className="flex flex-wrap items-center gap-1.5 font-semibold">
                         {p.nombre}
@@ -167,8 +174,12 @@ export default function Carta() {
             </div>
           </section>
         ))}
-        <p className="py-10 text-center text-sm text-humo">Precios con IVA incluido · Negocio y datos inventados para la demo</p>
+        {enCaja && (
+          <p className="py-10 text-center text-sm text-humo">Precios con IVA incluido · Negocio y datos inventados para la demo</p>
+        )}
       </main>
+
+      {!enCaja && <PieCarta pedidoActivo={pedidoActivo} />}
 
       {carrito.unidades > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">

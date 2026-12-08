@@ -100,12 +100,12 @@ export const PRODUCTOS = [
   // Enrollados
   {
     id: 'shawarma-pollo', categoria: 'enrollados', nombre: 'Shawarma de pollo', precio: 750,
-    descripcion: 'Pollo marinado al asador, lechuga, tomate, cebolla y pepinillo.',
-    grupos: ['salsa', 'picante', 'quitar', 'extras'], destacado: true,
+    descripcion: 'Pollo marinado a la plancha, lechuga, tomate, cebolla y pepinillo.',
+    grupos: ['salsa', 'picante', 'quitar', 'extras'], destacado: true, imagen: 'shawarma-pollo.webp',
   },
   {
     id: 'shawarma-ternera', categoria: 'enrollados', nombre: 'Shawarma de ternera', precio: 800,
-    descripcion: 'Ternera especiada al asador, lechuga, tomate, cebolla y pepinillo.',
+    descripcion: 'Ternera especiada a la plancha, lechuga, tomate, cebolla y pepinillo.',
     grupos: ['salsa', 'picante', 'quitar', 'extras'],
   },
   {
@@ -180,6 +180,12 @@ export const PRODUCTOS = [
 ]
 
 export const PRODUCTO_POR_ID = Object.fromEntries(PRODUCTOS.map((p) => [p.id, p]))
+
+// Ruta de la foto de un producto (en public/carta/), o null si aún no tiene.
+// BASE_URL respeta la subcarpeta de GitHub Pages.
+export function imagenProducto(producto) {
+  return producto.imagen ? `${import.meta.env.BASE_URL}carta/${producto.imagen}` : null
+}
 
 // Selección inicial de un producto: la opción por defecto de cada grupo 'uno'
 // (o ninguna si es obligatorio elegir) y nada marcado en los grupos 'varios'.

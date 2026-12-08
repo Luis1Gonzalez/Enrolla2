@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Minus, Plus } from 'lucide-react'
-import { GRUPOS, resolverSeleccion, seleccionInicial } from '../lib/carta'
+import { GRUPOS, imagenProducto, resolverSeleccion, seleccionInicial } from '../lib/carta'
 import { eur } from '../lib/formato'
 import Hoja from './Hoja'
 
@@ -13,6 +13,7 @@ export default function ProductoHoja({ producto, precioBase, onAnadir, onCerrar 
 
   const { opciones, suplemento, faltan } = useMemo(() => resolverSeleccion(producto, seleccion), [producto, seleccion])
   const precioUnidad = precioBase + suplemento
+  const imagen = imagenProducto(producto)
 
   function elegirUno(grupo, id) {
     setSeleccion((s) => ({ ...s, [grupo]: id }))
@@ -66,6 +67,15 @@ export default function ProductoHoja({ producto, precioBase, onAnadir, onCerrar 
         </div>
       }
     >
+      {imagen && (
+        <img
+          src={imagen}
+          alt={producto.nombre}
+          width="960"
+          height="640"
+          className="mb-4 aspect-3/2 w-full rounded-2xl bg-white object-contain"
+        />
+      )}
       <p className="text-humo">{producto.descripcion}</p>
 
       {producto.grupos.map((g) => {
