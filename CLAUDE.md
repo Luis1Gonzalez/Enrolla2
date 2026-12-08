@@ -1,6 +1,6 @@
 # Enrolla2 — notas del proyecto
 
-Sistema de pedidos para un foodtruck de shawarmas (proyecto de portafolio con datos inventados).
+Sistema de pedidos para un foodtruck de shawarmas (propuesta para un cliente con un foodtruck; la demo usa datos de ejemplo).
 Demo pública en GitHub Pages, sin servidor: los datos viven en localStorage.
 
 ## Reglas de trabajo

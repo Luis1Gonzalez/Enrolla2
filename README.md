@@ -15,7 +15,7 @@
 
 El cliente pide desde el móvil escaneando un QR, la caja cobra, la cocina prepara en su pantalla y el mostrador entrega comprobando el código del ticket. Todo se actualiza en tiempo real.
 
-> Proyecto de portafolio: el foodtruck, la carta y los pedidos son inventados. La demo funciona sin servidor y cualquiera puede probarla.
+> Propuesta preparada para un cliente con un foodtruck de shawarmas. La demo usa una carta y pedidos de ejemplo, funciona sin servidor y cualquiera puede probarla.
 
 ## 📱 Así lo ve el cliente
 
